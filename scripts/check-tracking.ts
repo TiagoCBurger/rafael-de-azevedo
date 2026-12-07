@@ -14,6 +14,7 @@
  */
 import nextEnv from '@next/env'
 import { parseServerConfig, validateTrackingConfig } from '@/lib/config'
+import { withFixedEnv } from '@/lib/fixed-env'
 import { checkKommoAccess, sendLeadToCrm } from '@/lib/crm'
 import { buildGa4Payload, validateGa4Payload } from '@/lib/server/ga4-mp'
 import { checkGoogleAdsConversionAction } from '@/lib/server/google-ads'
@@ -36,7 +37,7 @@ async function main() {
     return 0
   }
 
-  const { errors, warnings, summary } = validateTrackingConfig(process.env)
+  const { errors, warnings, summary } = validateTrackingConfig(withFixedEnv(process.env))
 
   console.log('\nTracking — configuração')
   for (const [k, v] of Object.entries(summary)) console.log(`  ${dim(k.padEnd(24))} ${v}`)
@@ -54,7 +55,7 @@ async function main() {
 }
 
 async function liveChecks(): Promise<boolean> {
-  const cfg = parseServerConfig(process.env)
+  const cfg = parseServerConfig(withFixedEnv(process.env))
   const results: Array<[string, DestinationResult]> = []
   const run = async (label: string, fn: () => Promise<DestinationResult>) => {
     try {

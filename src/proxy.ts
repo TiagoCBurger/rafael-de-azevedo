@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { parsePublicConfig } from '@/lib/config'
+import { withFixedEnv } from '@/lib/fixed-env'
 import { captureTrackingCookies } from '@/lib/tracking/capture'
 
-const publicConfig = parsePublicConfig(process.env)
+const publicConfig = parsePublicConfig(withFixedEnv(process.env))
 
 export function proxy(request: NextRequest) {
   const response = NextResponse.next()

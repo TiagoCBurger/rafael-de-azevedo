@@ -51,7 +51,7 @@ function gtmLoader(gtmId: string): string {
 export function buildInitScript(cfg: PublicConfig): string {
   let s = base(cfg)
   if (cfg.mode === 'gtm') {
-    if (cfg.gtmId) s += gtmLoader(cfg.gtmId)
+    if (cfg.gtmId) s += `gtag('js',new Date());` + gtmLoader(cfg.gtmId)
     return s
   }
   if (cfg.metaPixelId) s += metaPixel(cfg.metaPixelId, cfg)

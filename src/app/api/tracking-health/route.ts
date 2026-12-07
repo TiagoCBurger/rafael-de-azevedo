@@ -3,6 +3,7 @@
  *   curl -H "Authorization: Bearer $TRACKING_HEALTH_TOKEN" https://site.com/api/tracking-health
  */
 import { validateTrackingConfig } from '@/lib/config'
+import { withFixedEnv } from '@/lib/fixed-env'
 import { getServerConfig } from '@/lib/server/server-config'
 
 export const dynamic = 'force-dynamic'
@@ -12,6 +13,6 @@ export async function GET(req: Request) {
   if (!token || req.headers.get('authorization') !== `Bearer ${token}`) {
     return new Response('Not found', { status: 404 })
   }
-  const result = validateTrackingConfig(process.env)
+  const result = validateTrackingConfig(withFixedEnv(process.env))
   return Response.json({ ok: result.errors.length === 0, ...result }, { status: result.errors.length ? 500 : 200 })
 }

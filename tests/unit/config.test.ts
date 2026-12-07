@@ -210,8 +210,10 @@ describe('CRM', () => {
 })
 
 describe('URL do site', () => {
-  it('ausente em produção é erro', () => {
-    expectError(fullEnv({ NEXT_PUBLIC_SITE_URL: undefined }), /NEXT_PUBLIC_SITE_URL não definido/)
+  it('ausente é só aviso (usa o domínio da requisição)', () => {
+    const env = fullEnv({ NEXT_PUBLIC_SITE_URL: undefined })
+    expect(errorsOf(env).join()).not.toMatch(/NEXT_PUBLIC_SITE_URL/)
+    expect(warningsOf(env).join()).toMatch(/NEXT_PUBLIC_SITE_URL não definido/)
   })
 
   it('http em produção é erro', () => {

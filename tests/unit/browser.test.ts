@@ -188,3 +188,17 @@ describe('consentimento', () => {
     expect(w.fbq).toHaveBeenCalledWith('consent', 'revoke')
   })
 })
+
+describe('valores fixos do site (sem env)', () => {
+  it('carrega só o GTM-T93Z4RPT, sem pixel nem gtag direto', async () => {
+    const { withFixedEnv } = await import('@/lib/fixed-env')
+    const cfg = parsePublicConfig(withFixedEnv({}))
+    const s = buildInitScript(cfg)
+    expect(cfg.mode).toBe('gtm')
+    expect(s).toContain('gtm.js?id=')
+    expect(s).toContain('"GTM-T93Z4RPT"')
+    expect(s).toContain("gtag('js',new Date())")
+    expect(s).not.toContain('fbevents.js')
+    expect(s).not.toContain('gtag/js?id=')
+  })
+})
