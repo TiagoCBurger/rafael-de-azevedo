@@ -3,8 +3,9 @@
  * escrito por extenso — é assim que o Next inlina o valor no bundle.
  */
 import { parsePublicConfig } from '@/lib/config'
+import { withFixedEnv } from '@/lib/fixed-env'
 
-export const publicConfig = parsePublicConfig({
+export const publicConfig = parsePublicConfig(withFixedEnv({
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_TRACKING_MODE: process.env.NEXT_PUBLIC_TRACKING_MODE,
   NEXT_PUBLIC_GTM_ID: process.env.NEXT_PUBLIC_GTM_ID,
@@ -15,4 +16,4 @@ export const publicConfig = parsePublicConfig({
   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL,
   NEXT_PUBLIC_CONSENT_MODE: process.env.NEXT_PUBLIC_CONSENT_MODE,
   NEXT_PUBLIC_SERVER_PAGEVIEW: process.env.NEXT_PUBLIC_SERVER_PAGEVIEW,
-})
+}))

@@ -349,7 +349,8 @@ export function validateTrackingConfig(env: Env): ValidationResult {
 
   // --- URL do site ---
   if (!pub.siteUrl) {
-    ;(prod ? errors : warnings).push('NEXT_PUBLIC_SITE_URL não definido (usado em event_source_url e na checagem de origem).')
+    // Sem URL fixa, o servidor usa o host da própria requisição (checagem de origem e event_source_url).
+    warnings.push('NEXT_PUBLIC_SITE_URL não definido: usando o domínio da própria requisição (event_source_url e checagem de origem).')
   } else {
     try {
       const u = new URL(pub.siteUrl)
